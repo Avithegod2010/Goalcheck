@@ -20,7 +20,7 @@ import type {
 import { STORAGE_KEY, STORAGE_VERSION } from "./types";
 import { idbStorage } from "./idb";
 import {
-  blankBoard, calculateStats, comboMultiplier, computeStreaks, evaluateAchievements, goalFromTemplate,
+  blankBoard, calculateStats, comboMultiplier, evaluateAchievements, goalFromTemplate,
   habitPeriodKey, habitStreak, isoWeekKey, isValidRecurrence, localDateKey, levelFromXp, makeCategory,
   makeId, makeTask, nextRecurrenceDue, rankForLevel, ACHIEVEMENTS, buildDemoWorkspace,
 } from "./logic";
@@ -117,7 +117,7 @@ const quotaSafeIdbStorage = {
 
 /* ---------- effects bus (confetti / ripple / chime / xp floats) ---------- */
 
-export type BusEvent =
+type BusEvent =
   | { type: "confetti" }
   | { type: "ripple"; x?: number; y?: number }
   | { type: "chime"; kind: "celebrate" | "pomo-done" | "tap" | "complete" | "levelup"; priority?: "normal" | "high" | "urgent" }
@@ -678,7 +678,7 @@ export const useStore = create<Store>()(
 
       /* ---------- tasks ---------- */
       addTask: (catId, text) => {
-        const t = text.trim().replace(/^(\d+[\.\)]\s*|[-*•]\s*)/, "");
+        const t = text.trim().replace(/^(\d+[\.)\s*|[-*•]\s*)/, "");
         if (!t) return;
         set((s) => ({
           goals: s.goals.map((g) => g.id === s.activeGoalId
@@ -1452,7 +1452,7 @@ function bumpHistory(s: GoalCheckState, n: number) {
   useStore.setState({ rpg: { ...s.rpg, history: { ...s.rpg.history, [key]: (s.rpg.history[key] || 0) + n } } });
 }
 
-export function internalAwardXpNow(amount: number, origin: { x: number; y: number }, reason: string) {
+function internalAwardXpNow(amount: number, origin: { x: number; y: number }, reason: string) {
   const s = useStore.getState();
   if (!s.settings.rpgEnabled) return;
   const mult = comboMultiplier(s.rpg.combo || 0);
@@ -1537,9 +1537,4 @@ function patchTaskWithCount(taskId: string) {
 
 export function useActiveGoal(): GoalBoard | null {
   return useStore((s) => s.goals.find((g) => g.id === s.activeGoalId) ?? null);
-}
-
-export function useStreaks(): { current: number; best: number } {
-  const history = useStore((s) => s.rpg.history);
-  return computeStreaks(history, new Date(new Date().setHours(0, 0, 0, 0)));
 }
