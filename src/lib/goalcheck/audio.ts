@@ -28,7 +28,7 @@ let reverbGain: GainNode | null = null;
 let delay: DelayNode | null = null;
 let delayFb: GainNode | null = null;
 
-export function ensureAudio(): Ctx | null {
+function ensureAudio(): Ctx | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -84,7 +84,7 @@ export function ensureAudio(): Ctx | null {
   return ctx;
 }
 
-export function setChimeVolume(v: number) {
+function setChimeVolume(v: number) {
   if (chimeBus && ctx) chimeBus.gain.setTargetAtTime(Math.max(0, Math.min(1.4, v)), ctx.currentTime, 0.03);
 }
 
@@ -274,11 +274,6 @@ export function playChime(kind: "celebrate" | "pomo-done" | "tap" | "complete" |
 /* =========================================================
    Audio-Reactive Studio — synthesized generative streams + FFT
    ========================================================= */
-
-export interface AudioStudioState {
-  running: boolean;
-  currentStream: string;
-}
 
 const studio = {
   analyser: null as AnalyserNode | null,
@@ -621,14 +616,6 @@ export function stopAudioStream() {
   }
   studio.running = false;
   studio.reactLevel = 0;
-}
-
-export function isStudioRunning() {
-  return studio.running;
-}
-
-export function getReactLevel() {
-  return studio.running ? studio.reactLevel : 0;
 }
 
 export async function startAudioStream(kind: string): Promise<boolean> {
