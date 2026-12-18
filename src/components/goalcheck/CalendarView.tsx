@@ -16,7 +16,6 @@ import { GcIcon } from "@/lib/goalcheck/icons";
 import { useT } from "@/lib/goalcheck/i18n";
 import { Button } from "@/components/ui/button";
 
-const DAY_MS = 86_400_000;
 const DAY_KEYS = ["week.mon", "week.tue", "week.wed", "week.thu", "week.fri", "week.sat", "week.sun"];
 
 interface CalTask {
@@ -34,8 +33,7 @@ function startOfMonth(now: Date): Date {
 /** 6×7 grid of days covering the month (Mon-start). */
 function monthGrid(monthStart: Date): Date[] {
   const dow = (monthStart.getDay() + 6) % 7; // Monday = 0
-  const gridStart = new Date(monthStart.getTime() - dow * DAY_MS);
-  return Array.from({ length: 42 }, (_, i) => new Date(gridStart.getTime() + i * DAY_MS));
+  return Array.from({ length: 42 }, (_, i) => shiftDays(monthStart, i - dow));
 }
 
 const PRI_DOT: Record<string, string> = {
