@@ -2,9 +2,11 @@
 
 <h1>GoalCheck &amp; GoalCheck Advance</h1>
 
-<p><strong>Plan goals, check off tasks and focus offline. Your progress stays in your browser.</strong></p>
+<p><strong>Plan your week. Drag a task to a new day, then open Deep Focus to work on it. Your board stays in your browser; no account needed.</strong></p>
 
-<p><strong><a href="https://avithegod2010.github.io/Goalcheck/">🚀 Try GoalCheck Advance</a></strong> · <a href="#choose-your-edition">🗂️ Compare editions</a> · <a href="https://github.com/Avithegod2010/Goalcheck/releases/tag/android/v0.7.0">⬇️ Android downloads</a></p>
+<p><strong><a href="https://avithegod2010.github.io/Goalcheck/">Try Advance in your browser</a></strong> · <a href="#choose-your-edition">Compare Base and Advance</a> · <a href="https://github.com/Avithegod2010/Goalcheck/releases/tag/android/v0.7.0">Android debug APKs (v0.7.0)</a></p>
+
+<p><a href="docs/screenshots/advance-calendar.png"><img src="docs/screenshots/advance-calendar.png" width="780" alt="GoalCheck Advance: a sample portfolio board on a monthly calendar, with one overdue task and upcoming deadlines" /></a></p>
 
 </div>
 
@@ -48,9 +50,7 @@ GoalCheck turns any checklist into a **multi-goal board**: boards → categories
 
 ![GoalCheck Advance — Kanban](docs/screenshots/advance-kanban.png)
 
-**Calendar view** — month grid with due tasks; drag chips between days to reschedule, drop them in the top pool to unschedule
-
-![GoalCheck Advance — Calendar](docs/screenshots/advance-calendar.png)
+**[Calendar view](docs/screenshots/advance-calendar.png)** — drag a task to a new day to reschedule it, or drop it in the top pool to remove its due date.
 
 **Deep Focus** — a fullscreen one-task overlay with its own timer and ambient streams; everything else hidden
 
@@ -89,7 +89,7 @@ The UI ships in **English, हिन्दी, Español, Deutsch, Français, Por
 
 ## 🤖 Android app (zero permissions)
 
-A Capacitor shell wraps the same static export into a native APK — and the template's `android.permission.INTERNET` is **removed**, so the OS enforces the no-network promise. CI builds debug APKs for both editions on every `android/v*` tag and attaches them to the release — and once the keystore secret is configured, **signed release APKs + Play-ready AABs** too (versioned from `package.json`). Grab the latest APKs from the [android releases](https://github.com/Avithegod2010/Goalcheck/releases) — zero setup needed.
+A Capacitor shell wraps the same static export into a native APK — and the template's `android.permission.INTERNET` is **removed**, so the OS enforces the no-network promise. CI builds debug APKs for both editions on every `android/v*` tag and attaches them to the release — and once the keystore secret is configured, **signed release APKs + Play-ready AABs** too (versioned from `package.json`). The [v0.7.0 Android release](https://github.com/Avithegod2010/Goalcheck/releases/tag/android/v0.7.0) contains **debug APKs** for Base and Advance, not production release builds. For everyday use, [open the browser app](https://avithegod2010.github.io/Goalcheck/).
 
 ```bash
 bun run build:capacitor:advance   # static export → capacitor/www → cap sync
