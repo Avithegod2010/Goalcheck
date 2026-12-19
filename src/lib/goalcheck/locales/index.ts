@@ -24,15 +24,16 @@ import fr from "./fr";
 import ptBR from "./pt-BR";
 import ja from "./ja";
 import ru from "./ru";
+import bn from "./bn";
 import type { Catalog } from "./en";
 
 export type { Catalog, CatalogKey } from "./en";
 
-export type Locale = "en" | "hi" | "es" | "de" | "fr" | "pt-BR" | "ja" | "ru";
+export type Locale = "en" | "hi" | "es" | "de" | "fr" | "pt-BR" | "ja" | "ru" | "bn";
 
-export const CATALOGS: Record<Locale, Catalog> = { en, hi, es, de, fr, "pt-BR": ptBR, ja, ru };
+export const CATALOGS: Record<Locale, Catalog> = { en, hi, es, de, fr, "pt-BR": ptBR, ja, ru, bn };
 
-export const SUPPORTED_LOCALES: readonly Locale[] = ["en", "hi", "es", "de", "fr", "pt-BR", "ja", "ru"];
+export const SUPPORTED_LOCALES: readonly Locale[] = ["en", "hi", "es", "de", "fr", "pt-BR", "ja", "ru", "bn"];
 
 /** Endonym per locale — for the settings language picker. */
 export const LOCALE_LABELS: Record<Locale, string> = {
@@ -44,4 +45,5 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   "pt-BR": "Português (BR)",
   ja: "日本語",
   ru: "Русский",
+  bn: "বাংলা",
 };
